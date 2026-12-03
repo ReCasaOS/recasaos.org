@@ -227,7 +227,7 @@ footer p { max-width: 62em; }
         <code>curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash</code>
         <button class="btn primary" type="button" data-copy>Copy</button>
       </div>
-      <p class="note">Debian and Ubuntu, on amd64, arm64 and armv7. Run it again to upgrade.</p>
+      <p class="note">Debian and Ubuntu, on amd64, arm64 and armv7. Run it again to upgrade. <a href="#switch">Already on CasaOS? The same command switches you over.</a></p>
     </div>
     <div class="scene" aria-hidden="true">
       <svg viewBox="0 0 560 560" class="pale" data-speed="-0.05">
@@ -456,13 +456,13 @@ footer p { max-width: 62em; }
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="switch">
   <div class="wrap">
     <div>
       <p class="eyebrow">Already running CasaOS?</p>
-      <h2>Same command. It migrates in place.</h2>
+      <h2>Switch straight from CasaOS. Same command.</h2>
     </div>
-    <p class="lead">Upstream stopped shipping in 2025. ReCasaOS carries it on: an install made with IceWhale's or alvins82's installer is migrated without uninstalling first, the Docker 29 breakage is fixed, and the update button then follows this distribution. Services restart during the upgrade, so back up what matters first.</p>
+    <p class="lead">Run the install command on the box that runs CasaOS today: it becomes ReCasaOS in place. Nothing to uninstall, nothing to reinstall, and your apps and their data stay where they are. The Docker 29 breakage is fixed, and the update button then follows this distribution. Services restart during the switch, so back up what matters first.</p>
   </div>
 </section>
 
