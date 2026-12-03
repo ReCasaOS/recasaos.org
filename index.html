@@ -70,7 +70,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 nav { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; }
 nav a { text-decoration: none; color: var(--muted); transition: color .2s; padding: 10px 0; }
 nav a:hover { color: var(--text); }
-@media (max-width: 720px) { nav a.sec { display: none; } }
+@media (max-width: 900px) { nav a.sec { display: none; } } /* five links wrap under 900 */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
@@ -223,6 +223,7 @@ footer p { max-width: 62em; }
       <a class="sec" href="#features">Features</a>
       <a class="sec" href="#fleet">Fleet</a>
       <a class="sec" href="#trust">Why trust it</a>
+      <a class="sec" href="build/">Build on it</a>
       <a href="https://github.com/ReCasaOS/CasaOS">GitHub</a>
       <a class="btn primary" href="#install">Install</a>
     </nav>
@@ -471,6 +472,18 @@ footer p { max-width: 62em; }
   </div>
 </section>
 
+<section id="build" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Build on it</p>
+    <h2>Open to what you add.</h2>
+    <p class="lead" style="margin-top:18px">Turn any JSON address into a card without writing code, describe a card from your own service, or publish a whole module from your own repository. The catalogue takes modules by pull request.</p>
+    <div class="cta" style="background:none;text-align:left"><div class="row" style="justify-content:flex-start">
+      <a class="btn primary" href="build/">See how to build on it</a>
+      <a class="btn" href="build/#showcase">What is in the catalogue</a>
+    </div></div>
+  </div>
+</section>
+
 <section class="band" id="switch">
   <div class="wrap">
     <div>
@@ -505,6 +518,7 @@ footer p { max-width: 62em; }
     <ul>
       <li><a href="https://github.com/ReCasaOS">GitHub</a></li>
       <li><a href="https://github.com/ReCasaOS/CasaOS-Install#readme">Documentation</a></li>
+      <li><a href="build/">Build on it</a></li>
       <li><a href="https://github.com/ReCasaOS/CasaOS/issues">Issues</a></li>
       <li><a href="https://github.com/ReCasaOS/CasaOS/blob/main/SECURITY.md">Security</a></li>
       <li><a href="https://ko-fi.com/recasaos">Support the project</a></li>

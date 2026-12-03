@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build on ReCasaOS: widgets, cards and modules</title>
+<meta name="description" content="Three ways to add to a ReCasaOS dashboard: an API widget with no code, a card described in JSON, or a full module published from your own repository.">
+<link rel="canonical" href="https://recasaos.org/build/">
+<meta property="og:site_name" content="ReCasaOS">
+<meta property="og:title" content="Build on ReCasaOS: widgets, cards and modules">
+<meta property="og:description" content="An API widget with no code, a card described in JSON, or a full module published from your own repository.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://recasaos.org/build/">
+<meta property="og:image" content="https://recasaos.org/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #151515; --surface: #1d1d1d; --line: #303030;
+  --text: #f7f6f0; --muted: #b1b0a8; --accent: #bef500;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; scroll-margin-top: 12px; }
+section + section { padding-top: 0; }
+.lead { color: var(--muted); font-size: 1.2rem; max-width: 36em; margin-top: 18px; }
+.eyebrow { font: 600 0.8rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+em.hl { font-style: normal; color: var(--accent); }
+
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; }
+nav { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; }
+nav a { text-decoration: none; color: var(--muted); transition: color .2s; padding: 10px 0; }
+nav a:hover { color: var(--text); }
+@media (max-width: 720px) { nav a.sec { display: none; } }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
+  border-radius: 10px; border: 1px solid var(--line); color: var(--text);
+  font: 600 0.95rem/1 inherit; text-decoration: none; transition: background .2s, border-color .2s;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary, nav a.btn.primary { background: var(--accent); border-color: var(--accent); color: #151515; }
+.btn.primary:hover { background: #d2ff3a; }
+
+.hero { padding: 40px 0 72px; background: radial-gradient(900px 480px at 85% 0%, rgba(190,245,0,.11), transparent 70%); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+.card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; text-decoration: none; transition: border-color .2s; }
+a.card:hover { border-color: #55641a; }
+.card .n { font: 600 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.card h3 { margin: 14px 0 10px; }
+.card p, .steps p, .note { color: var(--muted); font-size: 0.98rem; }
+.card.empty { border-style: dashed; background: transparent; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 40px; }
+.duo > * { min-width: 0; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding: 20px 0 20px 52px; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 23px; font: 600 0.85rem/1 var(--mono); color: var(--accent); }
+.steps h3 { margin-bottom: 6px; }
+.steps a, .note a, .lead a { color: var(--text); }
+pre { margin: 0; padding: 18px 20px; background: #0c0c0c; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; font: 0.82rem/1.6 var(--mono); color: var(--text); }
+pre + .note, .steps + .note { margin-top: 14px; }
+.note { font-size: 0.88rem; }
+.stack > * + * { margin-top: 16px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 40px 0 56px; color: var(--muted); font-size: 0.85rem; }
+footer ul { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+footer a { color: var(--text); text-decoration: none; display: inline-block; padding: 8px 0; }
+footer a:hover { text-decoration: underline; }
+footer p { max-width: 62em; }
+
+@media (max-width: 960px) {
+  .duo { grid-template-columns: 1fr; gap: 32px; }
+  .grid, .grid.four { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  section { padding: 56px 0; }
+  .grid, .grid.four { grid-template-columns: 1fr; }
+}
+</style>
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://ixelia.matomo.cloud/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '18']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src='https://cdn.matomo.cloud/ixelia.matomo.cloud/matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ReCasaOS, home page">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="180" fill="#0c0c0c"/><g fill="#BEF500" fill-rule="evenodd"><path d="M268 279H756Q798 279 798 321V373Q798 415 756 415H268Q226 415 226 373V321Q226 279 268 279ZM277 319h58v58h-58Z"/><path d="M268 443H756Q798 443 798 485V537Q798 579 756 579H268Q226 579 226 537V485Q226 443 268 443ZM277 483h58v58h-58Z"/><path d="M268 607H756Q798 607 798 649V701Q798 743 756 743H268Q226 743 226 701V649Q226 607 268 607ZM277 647h58v58h-58Z"/></g></svg>
+      ReCasaOS
+    </a>
+    <nav aria-label="Main">
+      <a class="sec" href="#widget">Widget</a>
+      <a class="sec" href="#card">Card</a>
+      <a class="sec" href="#module">Module</a>
+      <a class="sec" href="#showcase">Showcase</a>
+      <a href="https://github.com/ReCasaOS">GitHub</a>
+      <a class="btn primary" href="/#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Build on ReCasaOS</p>
+    <h1>Your dashboard is open.<br><em class="hl">Add to it.</em></h1>
+    <p class="lead">Three ways to put something of your own on a ReCasaOS box, from five minutes in a dialog to a service you publish from your own repository. All three are in the release you can install today.</p>
+    <div class="grid">
+      <a class="card" href="#widget">
+        <span class="n">01 No code</span>
+        <h3>An API widget</h3>
+        <p>Point the box at a JSON address, click the values you want, and they become a card on your home page.</p>
+      </a>
+      <a class="card" href="#card">
+        <span class="n">02 A little JSON</span>
+        <h3>A card</h3>
+        <p>Your module answers one route with a title, a status, rows and buttons. The dashboard draws it.</p>
+      </a>
+      <a class="card" href="#module">
+        <span class="n">03 A service</span>
+        <h3>A module</h3>
+        <p>A program of your own, in your repository, that any box installs from the Modules page once it is in the catalogue.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="widget">
+  <div class="wrap">
+    <p class="eyebrow">01 No code</p>
+    <h2>An API widget, in a dialog.</h2>
+    <p class="lead">Anything that answers JSON over HTTP can be a card: an app on the box, a device on your network, a public API. You write no code and install nothing.</p>
+    <div class="duo">
+      <ol class="steps">
+        <li>
+          <h3>Open the dialog</h3>
+          <p>As the administrator: <b>Settings</b>, then <b>API widgets</b>, <b>Configure</b>, <b>Add a widget</b>.</p>
+        </li>
+        <li>
+          <h3>Say what to read</h3>
+          <p>A name, a base address and a path. Add headers, query parameters or basic authentication if the address asks for them. Requests are <code>GET</code> only.</p>
+        </li>
+        <li>
+          <h3>Press Test</h3>
+          <p>The box reads the address once and shows the answer as a tree.</p>
+        </li>
+        <li>
+          <h3>Click the values you want</h3>
+          <p>Each click adds a row. On a list, take one row per item, or its count. Pick a format (number, size, percent, duration, date) and, if you like, colour rules that turn a row orange or red.</p>
+        </li>
+        <li>
+          <h3>Save</h3>
+          <p>The card appears on the home page and is read again on the interval you set, from one minute to one hour.</p>
+        </li>
+      </ol>
+      <div class="stack">
+        <div class="card">
+          <h3 style="margin-top:0">Secrets stay on the box</h3>
+          <p>A value marked secret is never shown again and never goes into an exported recipe. Change the address or the request, and the box asks you to type every secret again.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Share it as a recipe</h3>
+          <p><b>Export</b> downloads a small JSON file with the request and the layout, without the base address or anything marked secret. It lists the fixed texts it holds, so you can check them before you share it. Whoever imports it types their own address, and nothing is sent before they press Test.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Good to know</h3>
+          <p>A box holds twelve widgets. <code>localhost</code> is refused: use the box's address on your network. An answer that takes more than five seconds counts as failed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="card">
+  <div class="wrap">
+    <p class="eyebrow">02 A little JSON</p>
+    <h2>A card your module describes.</h2>
+    <p class="lead">A module that wants a place on the home page answers <code>GET &lt;its route&gt;/card</code> with a description. It sends data, never markup or code, and the dashboard draws the card in its own style. Cards come with an installed <a href="#module">module</a>; for an app that already answers JSON, the <a href="#widget">API widget</a> is the short way.</p>
+    <div class="duo">
+      <div>
+        <pre>{
+  "schema": 1,
+  "title": "Wake-on-LAN",
+  "icon": "network-outline",
+  "status": {"level": "info", "text": "2 devices"},
+  "rows": [
+    {"label": "Desk PC", "value": "aa:bb:cc:dd:ee:01",
+     "action": {"label": "Wake", "method": "POST",
+                "path": "/wake",
+                "body": {"mac": "aa:bb:cc:dd:ee:01"}}}
+  ],
+  "link": {"label": "Open", "path": "/"},
+  "refresh": 60
+}</pre>
+        <p class="note">The card of the Wake-on-LAN example module, shortened to one row.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Rows and a status</h3>
+          <p>Up to eight rows, each with a label, a value and a level: <code>ok</code>, <code>info</code>, <code>warning</code> or <code>danger</code>.</p>
+        </li>
+        <li>
+          <h3>Buttons</h3>
+          <p>An action is a <code>POST</code> to a path under your own route, with an optional confirmation. It can name nothing outside your module.</p>
+        </li>
+        <li>
+          <h3>A page of your own</h3>
+          <p>A <code>link</code> opens your module's page in a new tab, and gives the module a tile in the app grid.</p>
+        </li>
+        <li>
+          <h3>Read strictly</h3>
+          <p>An unknown key or a value out of bounds refuses the whole card, so a card either shows as written or not at all. Cards are shown on the administrator's dashboard.</p>
+        </li>
+      </ol>
+    </div>
+    <p class="note" style="margin-top:20px">Every field and bound is in the reference: <a href="https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/modules.md#a-modules-card">A module's card</a>.</p>
+  </div>
+</section>
+
+<section id="module">
+  <div class="wrap">
+    <p class="eyebrow">03 A service</p>
+    <h2>A module, from your own repository.</h2>
+    <p class="lead">A module is a service behind the box's gateway, with a systemd unit and a manifest. You keep it in your repository and release it yourself; a pull request declares it to the catalogue that every box reads.</p>
+    <div class="duo">
+      <ol class="steps">
+        <li>
+          <h3>Copy the example</h3>
+          <p><a href="https://github.com/inkly/recasaos-wake-on-lan">recasaos-wake-on-lan</a> is a small, complete module written outside the ReCasaOS organisation, in Go, under Apache-2.0. Its README lists every file and why it is there.</p>
+        </li>
+        <li>
+          <h3>Make it yours</h3>
+          <p>Rename the module in <code>module.json</code> (name, component, unit, route), then replace the service, its routes and its page with what yours does. Keep the token check as it is.</p>
+        </li>
+        <li>
+          <h3>Tag a release</h3>
+          <p>The example's workflow builds the amd64 and arm64 archives on a <code>v1.2.3</code> tag, writes their checksums and attests where they were built.</p>
+        </li>
+        <li>
+          <h3>Open a pull request</h3>
+          <p>Fork <a href="https://github.com/ReCasaOS/modules">ReCasaOS/modules</a> and add your seven lines to <code>modules.env</code>. The check downloads your archives, compares them with the digests you wrote and verifies the attestation.</p>
+        </li>
+        <li>
+          <h3>It reaches the boxes</h3>
+          <p>Once merged, ReCasaOS keeps a copy of your archives and the boxes download that copy. Your module shows on their Modules page, signed with your name, with a notice that it comes from the community.</p>
+        </li>
+      </ol>
+      <div>
+        <pre>MODULE_MY_MODULE_TAG=v0.1.0
+MODULE_MY_MODULE_COMMIT=&lt;the commit of the tag&gt;
+MODULE_MY_MODULE_COMPONENT=my-module-repo
+MODULE_MY_MODULE_TIER=community
+MODULE_MY_MODULE_OWNER=your-github-name
+MODULE_MY_MODULE_SHA256_AMD64=&lt;digest&gt;
+MODULE_MY_MODULE_SHA256_ARM64=&lt;digest&gt;</pre>
+        <p class="note">The whole pull request.</p>
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-top:0">Why the review and the copy</h3>
+          <p>A module's service runs as root, like the rest of ReCasaOS. So a box installs only what the catalogue names, from the archive whose digest was reviewed, and a version that is published can never change: a fix is a new tag.</p>
+        </div>
+        <p class="note" style="margin-top:14px">The contract, rule by rule: <a href="https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/modules.md">docs/modules.md</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <p class="eyebrow">Showcase</p>
+    <h2>What is in the catalogue today.</h2>
+    <p class="lead">Four modules, each installed from the Modules page of a box. Three are maintained by ReCasaOS; the fourth is the example, kept in its author's repository.</p>
+    <div class="grid four">
+      <a class="card" href="https://github.com/ReCasaOS/CasaOS-VirtManagement">
+        <span class="n">Core</span>
+        <h3>Virtual machines</h3>
+        <p>Create and run virtual machines from the dashboard: upload an ISO or a disk image, open the console in the browser.</p>
+      </a>
+      <a class="card" href="https://github.com/ReCasaOS/ReCasaOS-VulnScan">
+        <span class="n">Core</span>
+        <h3>Vulnerability scan</h3>
+        <p>Scans the images of your apps for known vulnerabilities with Trivy, and alerts you on a critical one when an update is offered.</p>
+      </a>
+      <a class="card" href="https://github.com/ReCasaOS/ReCasaOS-MCP">
+        <span class="n">Core</span>
+        <h3>AI access</h3>
+        <p>An MCP server: an assistant such as Claude Code reads and manages the box, with a read-only or a full token that you issue.</p>
+      </a>
+      <a class="card" href="https://github.com/inkly/recasaos-wake-on-lan">
+        <span class="n">Community · by inkly</span>
+        <h3>Wake-on-LAN</h3>
+        <p>Wakes a computer of your network from a card on the home page. The module to copy when you start your own.</p>
+      </a>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr;margin-top:16px">
+      <a class="card empty" href="https://github.com/ReCasaOS/modules">
+        <h3 style="margin-top:0">Yours goes here</h3>
+        <p>Open a pull request on ReCasaOS/modules, and tell us what you built: this list is kept by hand.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="https://github.com/ReCasaOS">GitHub</a></li>
+      <li><a href="https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/modules.md">Modules reference</a></li>
+      <li><a href="https://github.com/ReCasaOS/CasaOS/issues">Issues</a></li>
+      <li><a href="https://github.com/ReCasaOS/CasaOS/blob/main/SECURITY.md">Security</a></li>
+    </ul>
+    <p><strong>Not affiliated with IceWhale.</strong> ReCasaOS is an independent, community-maintained distribution of CasaOS. It is not produced, endorsed, sponsored, certified or supported by Shanghai IceWhale Technology Limited or by any of the upstream CasaOS maintainers. CASAOS is a trademark of Shanghai IceWhale Technology Limited. The name is used here only to identify the upstream project that this software is a distribution of; no rights in the CasaOS name or logo are claimed, and no affiliation is implied.</p>
+  </div>
+</footer>
+
+</body>
+</html>
