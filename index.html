@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://recasaos.org/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ReCasaOS: your whole server, one dashboard. The dashboard with its tiles, disks and apps.">
+<meta property="og:image:alt" content="ReCasaOS: your whole server, one dashboard. The new dashboard with its cards, its fleet and its apps.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,9 +25,9 @@
   "name": "ReCasaOS",
   "url": "https://recasaos.org/",
   "image": "https://recasaos.org/img/share.jpg",
-  "description": "Open-source, self-hosted server dashboard: Docker and Compose apps, backups with restore, alerts, RAID, virtual machines and a fleet of servers. An independent, community-maintained distribution of CasaOS.",
+  "description": "Open-source, self-hosted server dashboard: Docker and Compose apps, backups with restore, alerts, RAID, virtual machines, remote access, app sharing and a fleet of servers. An independent, community-maintained distribution of CasaOS.",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Linux (Debian, Ubuntu)",
+  "operatingSystem": "Linux (Debian, Ubuntu, Raspberry Pi OS)",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -239,12 +239,12 @@ footer p { max-width: 62em; }
     <div>
       <p class="eyebrow">Open-source dashboard for servers and homelabs</p>
       <h1>Your whole server.<br><em class="hl">One dashboard.</em></h1>
-      <p class="lead">A container manager stops at containers. ReCasaOS also runs the backups, the alerts, the disks, the virtual machines and the other boxes you own. Installed with one command.</p>
+      <p class="lead">A container manager stops at containers. ReCasaOS also runs the backups, the alerts, the disks, the virtual machines and the other boxes you own, and reaches them from anywhere. Installed with one command.</p>
       <div class="cmd">
         <code>curl -fsSL https://github.com/ReCasaOS/CasaOS-Install/releases/latest/download/install.sh | sudo bash</code>
         <button class="btn primary" type="button" data-copy>Copy</button>
       </div>
-      <p class="note">Debian and Ubuntu, on amd64, arm64 and armv7. Run it again to upgrade. <a href="#switch">Already on CasaOS? The same command switches you over.</a></p>
+      <p class="note">Debian, Ubuntu, Raspberry Pi OS, Armbian and DietPi, on amd64, arm64 and armv7. Run it again to upgrade. <a href="#switch">Already on CasaOS? The same command switches you over.</a></p>
     </div>
     <div class="scene" aria-hidden="true">
       <svg viewBox="0 0 560 560" class="pale" data-speed="-0.05">
@@ -285,9 +285,9 @@ footer p { max-width: 62em; }
   <div class="wrap">
     <p class="eyebrow">The dashboard</p>
     <h2>The whole box on one page.</h2>
-    <p class="lead" style="margin-top:18px">Processor, memory, disks, last backup, SnapRAID and the other boxes of your fleet, above the apps they run. This is the new dashboard, a beta you turn on in Settings; the classic one stays the default.</p>
+    <p class="lead" style="margin-top:18px">On top: processor, memory and network with their last 15 minutes, storage with the health of every drive, and the last seven nights of backups. Below: what needs attention, the other boxes of your fleet, the addresses you watch, and the apps. Each account arranges its own cards. This is the new dashboard, a beta you turn on in Settings; the classic one stays the default.</p>
     <figure class="window">
-      <img src="img/dashboard.jpg" width="2880" height="2620" loading="lazy" alt="The new dashboard: tiles for CPU, memory, storage, network, backups and SnapRAID, a storage panel with four healthy drives, the last backup, a fleet of three boxes online, and twelve running apps such as Jellyfin, Nextcloud and Pi-hole">
+      <img src="img/dashboard.jpg" width="2880" height="2400" loading="lazy" alt="The new dashboard: cards for CPU, memory, storage, network and seven nights of backups with their curves, nothing needing attention, a fleet of three boxes online, three watched addresses answering, an Immich card, the system tiles with two virtual machines, the security scan and AI access, and twelve running apps such as Jellyfin, Nextcloud and Immich">
     </figure>
     <p class="note">Rendered with sample data.</p>
   </div>
@@ -327,24 +327,24 @@ footer p { max-width: 62em; }
       <ul class="qa">
         <li>
           <h3>Who backs up the volumes?</h3>
-          <p>Scheduled, encrypted backups of every app and of the box itself, to S3, SFTP, FTP, WebDAV, OneDrive, Google Drive, Dropbox or anything else rclone speaks. The app is held still for the copy, and a restore puts back an app that is no longer installed.</p>
+          <p>Scheduled, encrypted backups of every app and of the box itself, to S3, SFTP, FTP, WebDAV, a Windows or NAS share, OneDrive, Google Drive, Dropbox or anything else rclone speaks. The app is held still for the copy, a restore puts back an app that is no longer installed, and a fresh install rebuilds a dead box from its backups.</p>
         </li>
         <li>
           <h3>Who tells you a disk is dying?</h3>
-          <p>A notification on your phone or an e-mail, through ntfy, Telegram, Discord, Gotify, Matrix and more, when a disk fails or fills up, a RAID array loses a disk, a backup fails or an app keeps crashing.</p>
+          <p>A notification on your phone or an e-mail, through ntfy, Telegram, Discord, Gotify, Matrix and more, when a disk fails or fills up, a RAID array loses a disk, a backup fails, an app keeps crashing or an address you watch stops answering. An app that stays unhealthy is restarted for you.</p>
         </li>
         <li>
           <h3>Who rebuilds the array?</h3>
-          <p>Software RAID 0, 1, 5, 6 and 10, created and repaired from the Storage manager. Or SnapRAID parity over ordinary disks, set up in a single dialog, synced every night.</p>
+          <p>Software RAID 0, 1, 5, 6 and 10 or a Btrfs mirror, created and repaired from the Storage manager. Or SnapRAID parity over ordinary disks, set up in a single dialog, synced every night. ZFS pools show up where the box has them.</p>
         </li>
         <li>
           <h3>Who updates what runs under Docker?</h3>
-          <p>System packages from the dashboard, Docker itself only when you confirm, and a warning when your Debian or Ubuntu release has run out of security support.</p>
+          <p>System packages from the dashboard, Docker itself only when you confirm, the date your Debian or Ubuntu release runs out of support, and a guided upgrade to the next one (some still in beta). An update of ReCasaOS that fails puts the previous release back.</p>
         </li>
       </ul>
       <figure class="collage" style="margin:0">
-        <img class="shot" data-speed="-0.04" src="img/backups.png" width="1014" height="998" loading="lazy" alt="The Backups window: three destinations with their free space, and an encrypted S3 destination being added">
-        <img class="shot" data-speed="0.07" src="img/alerts.png" width="694" height="1016" loading="lazy" alt="The Alerts window: an ntfy channel and an e-mail channel, a Telegram channel being added, and the list of events to send">
+        <img class="shot" data-speed="-0.04" src="img/backups.png" width="960" height="960" loading="lazy" alt="The Backups window: three destinations checked, one kept with restic, the backup of the box itself, and an S3 destination at Wasabi being added">
+        <img class="shot" data-speed="0.07" src="img/alerts.png" width="728" height="1358" loading="lazy" alt="The Alerts window: a phone, a mailbox and a family chat as channels, and the ten kinds of events to send">
         <figcaption class="note">The dashboard, rendered with sample data.</figcaption>
       </figure>
     </div>
@@ -370,7 +370,7 @@ footer p { max-width: 62em; }
       <article class="card">
         <span class="n">03 Updates</span>
         <h3>Updates that say what they will do</h3>
-        <p>Image by image, what an update would change, before you tick it. Opt-in automatic updates run at night, one day after a release, never during a backup.</p>
+        <p>Image by image, what an update would change, before you tick it. Apps can update by themselves at night, app by app, never during a backup. Their data is copied first when the disk has room, and an update that fails puts the app and its data back.</p>
       </article>
       <article class="card">
         <span class="n">04 Restic</span>
@@ -380,7 +380,7 @@ footer p { max-width: 62em; }
       <article class="card">
         <span class="n">05 Virtual machines</span>
         <h3>VMs next to your containers</h3>
-        <p>An optional module creates and runs virtual machines from the dashboard: upload an ISO or a disk image, open the console in the browser.</p>
+        <p>An optional module creates and runs virtual machines from the dashboard: upload an ISO or a disk image, open the console in the browser, take a snapshot while the machine runs, start it with the box.</p>
       </article>
       <article class="card">
         <span class="n">06 Statistics</span>
@@ -390,13 +390,59 @@ footer p { max-width: 62em; }
       <article class="card">
         <span class="n">07 Files</span>
         <h3>Shares that ask who</h3>
-        <p>Shared folders for a guest or an account, Time Machine shares, merged storage with mergerfs, and a trash that keeps what you delete for thirty days.</p>
+        <p>Shared folders for a guest or an account, Time Machine shares, merged storage with mergerfs, a search by name, and a trash that keeps what you delete for thirty days.</p>
       </article>
       <article class="card">
         <span class="n">08 Security</span>
         <h3>Locked by default</h3>
         <p>Passwords stored with argon2id, two-factor authentication, HTTPS on 443 without configuring anything, and nothing on the message bus without signing in.</p>
       </article>
+      <article class="card">
+        <span class="n">09 Accounts</span>
+        <h3>Accounts that start with no right</h3>
+        <p>Give each one a read-only right per area (storage, virtual machines, backups, fleet, system), folders in Files to read or to write, and a network share of its own. Hide an app from the accounts you choose.</p>
+      </article>
+      <article class="card">
+        <span class="n">10 Logs</span>
+        <h3>Every log in one place</h3>
+        <p>The lines of every app and Docker's events in one timeline, live and searchable, across a fleet too. Docker cleanup frees what apps left behind, by hand or every week.</p>
+      </article>
+      <article class="card">
+        <span class="n">11 Scan</span>
+        <h3>Flaws that an update fixes</h3>
+        <p>An optional module scans the images of your apps every night and marks an app only when an update of it fixes a critical flaw, or one attackers already exploit. An update that would bring more is undone.</p>
+      </article>
+      <article class="card">
+        <span class="n">12 AI</span>
+        <h3>An AI assistant, on a leash</h3>
+        <p>An optional module lets the AI assistant you choose read and manage the box, with a token you create: read only, or everything. Whatever can lose data goes through a tool of its own.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="remote" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Remote access</p>
+    <h2>Reach it from anywhere. Open no port.</h2>
+    <p class="lead" style="margin-top:18px">Remote access puts the box on a private network at a ReCasaOS relay: it is reached from anywhere, behind a CGNAT too, with no port opened on the router.</p>
+    <div class="trust">
+      <div>
+        <h3>Your phone joins with a code</h3>
+        <p>A short code adds a phone or a PC to the box's private network, and the dashboard opens from it wherever you are.</p>
+      </div>
+      <div>
+        <h3>Share an app from its card</h3>
+        <p>An app goes on the Internet at an address of its own, with its own certificate. Its card then says Public.</p>
+      </div>
+      <div>
+        <h3>Shared, and guarded</h3>
+        <p>Protect what you share: access codes per person, filtering rules, address and country lists, request limits, automatic bans and a journal, at the box and at the relay.</p>
+      </div>
+      <div>
+        <h3>Or your own relay</h3>
+        <p><a href="https://github.com/ReCasaOS/ReCasaOS-Relay">The relay</a> is open source too, and you can host it yourself.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -414,11 +460,11 @@ footer p { max-width: 62em; }
         </li>
         <li>
           <h3>Every box at a glance</h3>
-          <p>The master's Fleet page shows each box, its operating system, its containers and its virtual machines, and says when one goes offline.</p>
+          <p>The master's Fleet page shows each box, its operating system, its load, its containers and its virtual machines, and says when one goes offline.</p>
         </li>
         <li>
           <h3>Act on several at once</h3>
-          <p>Start, stop and update containers and virtual machines, or update ReCasaOS and the system packages, on the boxes you tick.</p>
+          <p>Start, stop and update containers and virtual machines, or update ReCasaOS and the system packages, on the boxes you tick. Follow, start and verify the backups of all of them.</p>
         </li>
       </ul>
       <p class="note">Whoever signs in to the master can act on every box: turn on two-factor authentication there.</p>
@@ -455,11 +501,11 @@ footer p { max-width: 62em; }
     <div class="trust">
       <div>
         <h3>Installed before you install it</h3>
-        <p>Every release is installed from scratch by CI and exercised end to end (apps, backup and restore, storage, alerts) on Debian 11, 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Armbian and DietPi.</p>
+        <p>Every release is installed from scratch by CI and exercised end to end (apps, backup and restore, storage, alerts, logs) on Debian 11, 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Raspberry Pi OS, Armbian, DietPi and Linux Mint. It is offered to boxes only once that check has passed.</p>
       </div>
       <div>
         <h3>Checked before it is unpacked</h3>
-        <p>Every ReCasaOS package the installer downloads is verified against a SHA-256 digest before extraction. Docker comes from Docker's own repository, verified by apt.</p>
+        <p>Every ReCasaOS package the installer downloads is verified against a SHA-256 digest before extraction, and the box's own update runs only an installer signed by ReCasaOS. Docker comes from Docker's own repository, verified by apt.</p>
       </div>
       <div>
         <h3>Free, all of it</h3>
