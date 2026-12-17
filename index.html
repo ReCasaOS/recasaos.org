@@ -70,7 +70,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 nav { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; }
 nav a { text-decoration: none; color: var(--muted); transition: color .2s; padding: 10px 0; }
 nav a:hover { color: var(--text); }
-@media (max-width: 900px) { nav a.sec { display: none; } } /* five links wrap under 900 */
+@media (max-width: 1039px) { nav a.sec { display: none; } } /* the links wrap under 1040 */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
@@ -117,6 +117,7 @@ nav a:hover { color: var(--text); }
 @media (max-width: 1279px) { .deco { display: none; } }
 .hero .wrap > *, .split > *, .band .wrap > * { min-width: 0; } /* else a wide image blows the grid out */
 .hero h1 { margin-bottom: 22px; }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 26px 0 0; color: var(--muted); font-size: 0.95rem; }
 .shot { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
 .note { color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
 .note a { color: var(--text); }
@@ -224,6 +225,7 @@ footer p { max-width: 62em; }
       <a class="sec" href="#fleet">Fleet</a>
       <a class="sec" href="#trust">Why trust it</a>
       <a class="sec" href="build/">Build on it</a>
+      <a class="sec" href="https://demo.recasaos.org">Demo</a>
       <a class="sec" href="https://docs.recasaos.org">Docs</a>
       <a class="sec" href="https://discord.gg/DfPBChsQJs">Discord</a>
       <a href="https://github.com/ReCasaOS/CasaOS">GitHub</a>
@@ -246,6 +248,7 @@ footer p { max-width: 62em; }
         <button class="btn primary" type="button" data-copy>Copy</button>
       </div>
       <p class="note">Debian, Ubuntu, Raspberry Pi OS, Armbian and DietPi, on amd64, arm64 and armv7. Run it again to upgrade. <a href="#switch">Already on CasaOS? The same command switches you over.</a></p>
+      <p class="try"><a class="btn" href="https://demo.recasaos.org">Try the live demo</a> <span>In your browser, with sample data. Nothing to install.</span></p>
     </div>
     <div class="scene" aria-hidden="true">
       <svg viewBox="0 0 560 560" class="pale" data-speed="-0.05">
@@ -565,6 +568,7 @@ footer p { max-width: 62em; }
   <div class="wrap">
     <ul>
       <li><a href="https://github.com/ReCasaOS">GitHub</a></li>
+      <li><a href="https://demo.recasaos.org">Live demo</a></li>
       <li><a href="https://docs.recasaos.org">Documentation</a></li>
       <li><a href="https://discord.gg/DfPBChsQJs">Discord</a></li>
       <li><a href="build/">Build on it</a></li>
